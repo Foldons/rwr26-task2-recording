@@ -1,0 +1,7 @@
+config/station.env
+__pycache__/
+*.pyc
+*.h5
+_bags/
+.pytest_cache/
+docs/notion/

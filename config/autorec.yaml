@@ -1,0 +1,35 @@
+# Auto-recorder settings. Tune `thresholds` at the station with the [v] live-speed
+# view (see README "Calibrate the thresholds"). Units: m, s, rad.
+
+sampling_freq: 10          # Hz of the synchronized training files (handout: 10 Hz is a good start)
+workers: 2                 # parallel background conversions
+keep_raw: false            # keep the unsynchronized raw .h5 (~1.5 GB per 10 s!). Bags are always deleted.
+min_free_gb: 20            # auto-pause recording below this
+save_on_teleop_stop: false # pausing teleop mid-episode discards the attempt (safer default)
+
+thresholds:
+  window_s: 0.25
+  move_pos_speed: 0.05     # m/s   > this = moving
+  move_rot_speed: 0.6      # rad/s
+  move_hand_speed: 1.5     # rad/s (norm over 17 joints)
+  still_pos_speed: 0.015   # m/s   < all of these = still
+  still_rot_speed: 0.25
+  still_hand_speed: 0.5
+  move_confirm_s: 0.2
+  rest_end_s: 1.2          # hold still this long at the end to close the episode
+  min_episode_s: 3.0
+  max_episode_s: 60.0
+  preroll_max_s: 6.0
+  home_radius: 0.0         # e.g. 0.08 to only split near the home pose ([h] sets home)
+  stale_s: 0.5
+
+qc:                        # applied to the 10 Hz synchronized episode
+  lead_s: 0.5              # keep this much rest before the first motion
+  tail_s: 0.3              # and after the last motion
+  still_pos_speed: 0.01    # per-frame motion test used for trimming
+  still_rot_speed: 0.15
+  still_hand_speed: 0.3
+  min_duration_s: 2.5
+  max_duration_s: 45.0
+  max_step_m: 0.05         # arm command jump per 0.1 s that is flagged as glove glitch
+  max_track_err_m: 0.04    # mean |command - measured| arm position
